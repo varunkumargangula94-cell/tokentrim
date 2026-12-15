@@ -6,7 +6,7 @@ Run all automated tests with:
 npm test
 ```
 
-## Test Inventory
+## Test Inventory (13 Automated Tests)
 
 ### 1. `src/lib/__tests__/cost-engine.test.ts` (8 tests)
 1. **Model Catalog Coverage**: Verifies at least 6 providers are configured with flagship and smallest tiers represented.
@@ -18,4 +18,11 @@ npm test
 7. **High-Savings Meterline Trigger (>=$1,000/mo)**: Confirms multi-line enterprise workloads aggregate totals cleanly and surface `high_savings`.
 8. **Context Window & Top-3 Options**: Confirms long-context workloads filter out models whose context window is smaller than `avgInputTokens + avgOutputTokens`.
 
-*(Additional tests for LLM Plain-English intake Zod schema validation and rate-limiting/daily cap enforcement will be added in the next milestone.)*
+### 2. `src/lib/__tests__/intake-schema.test.ts` (4 tests)
+9. **Structured LLM Output Normalization**: Validates markdown-fenced JSON, numeric coercion, alias mapping (`gpt-4o` -> `gpt-6.2-sol`), and `inferredFields` parsing.
+10. **Malformed & Out-of-Bounds Rejection**: Confirms invalid JSON, unknown model IDs, and negative token/request counts fail strict Zod validation so the API falls back safely to the manual form.
+11. **Input Length Guardrail**: Verifies intake descriptions shorter than 10 chars or longer than 2,000 chars are rejected cleanly.
+12. **Per-IP Rate Limiting & $5/Day Hard Cap**: Confirms the sliding-window IP limiter blocks requests above quota and the daily spend tracker halts LLM calls before exceeding `$5.00/day` (and resets on a new UTC date).
+
+### 3. `src/lib/__tests__/report-privacy.test.ts` (1 test)
+13. **Public Report PII Stripping**: Verifies `toPublicReport` strips `email`, `companyName`, `role`, and `monthlySpendBand` while preserving workloads and savings calculations.
