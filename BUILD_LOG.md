@@ -13,3 +13,10 @@
 **Learned:** Live integration probing caught two subtle production bugs immediately: `gemini-2.5-flash` returns 404 for newly provisioned AI Studio keys (switched to `gemini-3.5-flash-lite`), and Satori/Yoga WASM inside `next/og` aborts when `alignItems: "baseline"` is used on flex containers (switched to `alignItems: "center"`).
 **Stuck on:** Ensuring the `$5/day` spend cap cannot be bypassed across serverless cold starts; resolved by persisting daily spend atomically in Neon Postgres `llm_daily_spend` alongside the fast in-memory check.
 **Tomorrow:** Deploy live to Vercel with production environment variables, verify Lighthouse mobile scores (>=85 perf / >=90 a11y & best practices), and draft `ARCHITECTURE.md`, `GTM.md`, `UNIT_ECONOMICS.md`, `METRICS.md`, and `LANDING_COPY.md`.
+
+## Day 3 — 2026-12-17
+**Hours worked:** 3.0
+**Shipped today:** Added OpenAI/Anthropic usage CSV import (`src/lib/csv-import.ts`, UI upload + sample CSV button, and 3 unit tests bringing total automated suite to 16 tests) and authored all core engineering and entrepreneurial specifications (`ARCHITECTURE.md`, `GTM.md`, `UNIT_ECONOMICS.md`, `LANDING_COPY.md`, `METRICS.md`).
+**Learned:** Token-count guesswork is the biggest friction in manual mode; supporting direct billing CSV exports (including `cache_read_input_tokens` ratio extraction) eliminates guesswork with zero extra LLM cost. Also verified that `UNIT_ECONOMICS.md` requires modeling net margin (~18% take-rate) rather than gross API pass-through volume to make `$1M ARR` projections honest.
+**Stuck on:** Balancing concise word-count caps (300–700 words) while showing complete `$1M ARR` funnel math in `UNIT_ECONOMICS.md`; tightened assumptions into explicit per-channel CAC and conversion formulas.
+**Tomorrow:** Conduct and document the 3 real LLM user conversations in `CUSTOMER_CONVERSATIONS.md` and implement product/UI improvements directly inspired by their feedback.
