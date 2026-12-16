@@ -6,7 +6,7 @@ Run all automated tests with:
 npm test
 ```
 
-## Test Inventory (13 Automated Tests)
+## Test Inventory (16 Automated Tests)
 
 ### 1. `src/lib/__tests__/cost-engine.test.ts` (8 tests)
 1. **Model Catalog Coverage**: Verifies at least 6 providers are configured with flagship and smallest tiers represented.
@@ -26,3 +26,8 @@ npm test
 
 ### 3. `src/lib/__tests__/report-privacy.test.ts` (1 test)
 13. **Public Report PII Stripping**: Verifies `toPublicReport` strips `email`, `companyName`, `role`, and `monthlySpendBand` while preserving workloads and savings calculations.
+
+### 4. `src/lib/__tests__/csv-import.test.ts` (3 tests — Bonus CSV Import)
+14. **Multi-Model OpenAI/Anthropic CSV Parsing**: Verifies per-request input/output averages and cache-read prefix ratios from usage CSV exports.
+15. **Row Aggregation & Alias Mapping**: Verifies multiple rows for the same model combine cleanly and unknown model IDs emit a non-fatal warning.
+16. **Invalid CSV Rejection**: Verifies malformed or header-only CSV input throws a clear error message.
