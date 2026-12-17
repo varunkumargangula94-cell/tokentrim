@@ -20,3 +20,10 @@
 **Learned:** Token-count guesswork is the biggest friction in manual mode; supporting direct billing CSV exports (including `cache_read_input_tokens` ratio extraction) eliminates guesswork with zero extra LLM cost. Also verified that `UNIT_ECONOMICS.md` requires modeling net margin (~18% take-rate) rather than gross API pass-through volume to make `$1M ARR` projections honest.
 **Stuck on:** Balancing concise word-count caps (300–700 words) while showing complete `$1M ARR` funnel math in `UNIT_ECONOMICS.md`; tightened assumptions into explicit per-channel CAC and conversion formulas.
 **Tomorrow:** Conduct and document the 3 real LLM user conversations in `CUSTOMER_CONVERSATIONS.md` and implement product/UI improvements directly inspired by their feedback.
+
+## Day 4 — 2026-12-18
+**Hours worked:** 2.0
+**Shipped today:** Added inline words-to-tokens approximation hints (`≈X words`) on input/output token fields to remove estimation friction, and added direct official provider pricing verification links (`Verify rate`) inside the Top 3 comparison table so engineers can spot-check every rate card directly from results.
+**Learned:** Surfacing official pricing links directly next to the recommended model options removes the biggest trust barrier on cost calculators ("where did these numbers come from?").
+**Stuck on:** Waiting on customer interview notes and final demo recording before finalizing `CUSTOMER_CONVERSATIONS.md` and `README.md`.
+**Tomorrow:** Capture live screenshots, draft `RETRO.md` and `README.md`, and complete remaining user-facing deliverables.
