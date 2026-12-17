@@ -339,9 +339,19 @@ export function ResultsDashboard({
                             </span>
                           )}
                         </div>
-                        <span className="text-xs font-normal text-slate-500">
-                          {opt.model.providerLabel}
-                        </span>
+                        <div className="mt-0.5 flex items-center gap-2 text-xs font-normal text-slate-500">
+                          <span>{opt.model.providerLabel}</span>
+                          <span>•</span>
+                          <a
+                            href={opt.model.pricingUrl}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="inline-flex items-center gap-0.5 font-medium text-emerald-700 hover:underline"
+                          >
+                            Verify rate
+                            <ExternalLink className="h-3 w-3" />
+                          </a>
+                        </div>
                       </td>
                       <td className="py-2.5 px-3">
                         <span className="inline-block rounded-md border border-slate-200 bg-slate-50 px-2 py-0.5 font-mono text-xs capitalize text-slate-700">

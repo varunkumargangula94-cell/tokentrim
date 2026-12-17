@@ -957,12 +957,17 @@ export function TokenTrimApp() {
 
                   {/* Avg Input Tokens */}
                   <div>
-                    <label
-                      htmlFor={`in-${line.id}`}
-                      className="block text-xs font-semibold text-slate-600 uppercase"
-                    >
-                      Avg Input Tokens / Req
-                    </label>
+                    <div className="flex items-center justify-between">
+                      <label
+                        htmlFor={`in-${line.id}`}
+                        className="block text-xs font-semibold text-slate-600 uppercase"
+                      >
+                        Avg Input Tokens / Req
+                      </label>
+                      <span className="font-mono text-[11px] text-slate-500">
+                        ≈{Math.round(line.avgInputTokens * 0.75).toLocaleString()} words
+                      </span>
+                    </div>
                     <input
                       id={`in-${line.id}`}
                       type="number"
@@ -979,12 +984,17 @@ export function TokenTrimApp() {
 
                   {/* Avg Output Tokens */}
                   <div>
-                    <label
-                      htmlFor={`out-${line.id}`}
-                      className="block text-xs font-semibold text-slate-600 uppercase"
-                    >
-                      Avg Output Tokens / Req
-                    </label>
+                    <div className="flex items-center justify-between">
+                      <label
+                        htmlFor={`out-${line.id}`}
+                        className="block text-xs font-semibold text-slate-600 uppercase"
+                      >
+                        Avg Output Tokens / Req
+                      </label>
+                      <span className="font-mono text-[11px] text-slate-500">
+                        ≈{Math.round(line.avgOutputTokens * 0.75).toLocaleString()} words
+                      </span>
+                    </div>
                     <input
                       id={`out-${line.id}`}
                       type="number"
