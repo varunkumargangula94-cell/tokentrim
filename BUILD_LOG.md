@@ -27,3 +27,10 @@
 **Learned:** Surfacing official pricing links directly next to the recommended model options removes the biggest trust barrier on cost calculators ("where did these numbers come from?").
 **Stuck on:** Waiting on customer interview notes and final demo recording before finalizing `CUSTOMER_CONVERSATIONS.md` and `README.md`.
 **Tomorrow:** Capture live screenshots, draft `RETRO.md` and `README.md`, and complete remaining user-facing deliverables.
+
+## Day 5 — 2026-12-19
+**Hours worked:** 1.5
+**Shipped today:** Authored `RETRO.md` covering all five engineering/product reflection prompts (Satori OG layout bug, serverless `$5/day` spend-cap reversal, intake prompt evolution, AI coding tool disclosure & CSV grouping fix, and honest self-ratings) and verified all five section word counts (150–400 words each).
+**Learned:** Documenting the exact failure path of the `next/og` Yoga WASM crash and the `csv-import.ts` grouping edge case made clear how much more valuable end-to-end production probes and negative unit tests are than happy-path demos.
+**Stuck on:** Waiting on user-provided demo video link and final decision/notes for `CUSTOMER_CONVERSATIONS.md`.
+**Tomorrow:** Capture 3+ live production screenshots, finalize `README.md` with demo video link and 5 trade-offs, complete `CUSTOMER_CONVERSATIONS.md` status, and run a full pre-submission checklist audit.
