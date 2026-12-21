@@ -339,17 +339,17 @@ export function ResultsDashboard({
                             </span>
                           )}
                         </div>
-                        <div className="mt-0.5 flex items-center gap-2 text-xs font-normal text-slate-500">
+                        <div className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs font-normal text-slate-500">
                           <span>{opt.model.providerLabel}</span>
                           <span>•</span>
                           <a
                             href={opt.model.pricingUrl}
                             target="_blank"
                             rel="noreferrer"
-                            className="inline-flex items-center gap-0.5 font-medium text-emerald-700 hover:underline"
+                            className="inline-flex items-center gap-0.5 whitespace-nowrap font-medium text-emerald-700 hover:underline"
                           >
                             Verify rate
-                            <ExternalLink className="h-3 w-3" />
+                            <ExternalLink className="h-3 w-3 shrink-0" />
                           </a>
                         </div>
                       </td>

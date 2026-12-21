@@ -6,9 +6,9 @@ Run all automated tests with:
 npm test
 ```
 
-## Test Inventory (16 Automated Tests)
+## Test Inventory (17 Automated Tests)
 
-### 1. `src/lib/__tests__/cost-engine.test.ts` (8 tests)
+### 1. `src/lib/__tests__/cost-engine.test.ts` (9 tests)
 1. **Model Catalog Coverage**: Verifies at least 6 providers are configured with flagship and smallest tiers represented.
 2. **Exact Baseline Monthly Cost**: Checks raw input/output token multiplication against published per-1M pricing (`gpt-6.3-astra`).
 3. **Zero Double-Counting Invariant**: Verifies that `downgrade + caching + batch + routing + committedCapacity === baselineMonthlyCost - optimizedMonthlyCost` and that caching savings never exceed post-downgrade cost.
@@ -17,6 +17,7 @@ npm test
 6. **Honest Low-Savings Mode (<$50/mo)**: Confirms already-efficient workloads return `low_savings` without inventing artificial savings.
 7. **High-Savings Meterline Trigger (>=$1,000/mo)**: Confirms multi-line enterprise workloads aggregate totals cleanly and surface `high_savings`.
 8. **Context Window & Top-3 Options**: Confirms long-context workloads filter out models whose context window is smaller than `avgInputTokens + avgOutputTokens`.
+9. **Recommended Model Is #1 Post-Cache/Batch**: Verifies that caching-capable models rank above non-caching models when prefix sharing is high so the recommended model is always the cheapest Top-3 option.
 
 ### 2. `src/lib/__tests__/intake-schema.test.ts` (4 tests)
 9. **Structured LLM Output Normalization**: Validates markdown-fenced JSON, numeric coercion, alias mapping (`gpt-4o` -> `gpt-6.2-sol`), and `inferredFields` parsing.

@@ -957,15 +957,15 @@ export function TokenTrimApp() {
 
                   {/* Avg Input Tokens */}
                   <div>
-                    <div className="flex items-center justify-between">
+                    <div className="flex items-center justify-between gap-2">
                       <label
                         htmlFor={`in-${line.id}`}
-                        className="block text-xs font-semibold text-slate-600 uppercase"
+                        className="block whitespace-nowrap text-xs font-semibold text-slate-600 uppercase"
                       >
-                        Avg Input Tokens / Req
+                        Avg Input Tokens
                       </label>
-                      <span className="font-mono text-[11px] text-slate-500">
-                        ≈{Math.round(line.avgInputTokens * 0.75).toLocaleString()} words
+                      <span className="whitespace-nowrap font-mono text-[11px] text-slate-500">
+                        ≈{Math.round(line.avgInputTokens * 0.75).toLocaleString()}w
                       </span>
                     </div>
                     <input
@@ -984,15 +984,15 @@ export function TokenTrimApp() {
 
                   {/* Avg Output Tokens */}
                   <div>
-                    <div className="flex items-center justify-between">
+                    <div className="flex items-center justify-between gap-2">
                       <label
                         htmlFor={`out-${line.id}`}
-                        className="block text-xs font-semibold text-slate-600 uppercase"
+                        className="block whitespace-nowrap text-xs font-semibold text-slate-600 uppercase"
                       >
-                        Avg Output Tokens / Req
+                        Avg Output Tokens
                       </label>
-                      <span className="font-mono text-[11px] text-slate-500">
-                        ≈{Math.round(line.avgOutputTokens * 0.75).toLocaleString()} words
+                      <span className="whitespace-nowrap font-mono text-[11px] text-slate-500">
+                        ≈{Math.round(line.avgOutputTokens * 0.75).toLocaleString()}w
                       </span>
                     </div>
                     <input

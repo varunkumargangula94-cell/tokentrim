@@ -234,11 +234,12 @@ function buildTradeoffNote(
   taskType: TaskType
 ): string {
   const tier = candidate.taskTiers[taskType];
+  const tierLabel = tier.charAt(0).toUpperCase() + tier.slice(1);
   if (candidate.id === currentModel.id) {
     return "Your current baseline model; zero migration effort.";
   }
   if (TIER_RANK[tier] >= TIER_RANK[currentModel.taskTiers[taskType]]) {
-    return `${tier} tier for this task with lower token cost. ${candidate.strengthNote}`;
+    return `${tierLabel} tier for this task with lower token cost. ${candidate.strengthNote}`;
   }
   return `Steps down to ${tier} tier on this task for aggressive savings. ${candidate.strengthNote}`;
 }
@@ -267,47 +268,67 @@ export function calculateLineOptimization(rawLine: WorkloadLineInput): LineCostR
     line.avgOutputTokens
   );
 
-  // 1. Model downgrade: choose cheapest eligible model by uncached cost (never upgrade cost)
+  // 1. Model downgrade: rank eligible models by effective (post-cache, post-batch) cost
+  // so caching-capable models beat non-caching models when prefix sharing is high.
   const eligible = selectEligibleModels(line);
-  const sortedByUncached = [...eligible].sort((a, b) => {
-    const costA = computeUncachedCost(
+  const sortedByEffective = [...eligible].sort((a, b) => {
+    const costA = computePostCacheAndBatchCost(
       a,
       line.requestsPerMonth,
       line.avgInputTokens,
-      line.avgOutputTokens
-    );
-    const costB = computeUncachedCost(
+      line.avgOutputTokens,
+      line.repeatedPrefixShare,
+      line.batchEligibleShare
+    ).afterBatchCost;
+    const costB = computePostCacheAndBatchCost(
       b,
       line.requestsPerMonth,
       line.avgInputTokens,
-      line.avgOutputTokens
-    );
+      line.avgOutputTokens,
+      line.repeatedPrefixShare,
+      line.batchEligibleShare
+    ).afterBatchCost;
     return costA - costB;
   });
 
-  const cheapestEligible = sortedByUncached[0] ?? currentModel;
-  const cheapestEligibleUncached = computeUncachedCost(
+  const currentEffectiveCost = computePostCacheAndBatchCost(
+    currentModel,
+    line.requestsPerMonth,
+    line.avgInputTokens,
+    line.avgOutputTokens,
+    line.repeatedPrefixShare,
+    line.batchEligibleShare
+  ).afterBatchCost;
+
+  const cheapestEligible = sortedByEffective[0] ?? currentModel;
+  const cheapestEffectiveCost = computePostCacheAndBatchCost(
     cheapestEligible,
+    line.requestsPerMonth,
+    line.avgInputTokens,
+    line.avgOutputTokens,
+    line.repeatedPrefixShare,
+    line.batchEligibleShare
+  ).afterBatchCost;
+
+  const shouldDowngrade =
+    cheapestEligible.id !== currentModel.id &&
+    cheapestEffectiveCost < currentEffectiveCost;
+  const recommendedModel = shouldDowngrade ? cheapestEligible : currentModel;
+
+  const recommendedUncachedCost = computeUncachedCost(
+    recommendedModel,
     line.requestsPerMonth,
     line.avgInputTokens,
     line.avgOutputTokens
   );
 
-  const shouldDowngrade = cheapestEligibleUncached < baselineMonthlyCost;
-  const recommendedModel = shouldDowngrade ? cheapestEligible : currentModel;
-  const afterDowngradeCost = shouldDowngrade
-    ? cheapestEligibleUncached
-    : baselineMonthlyCost;
+  // Keep downgrade savings non-negative; if switching to a slightly higher list-price model
+  // strictly to unlock prompt caching, attribute the net gain to caching cleanly.
+  const afterDowngradeCost = Math.min(baselineMonthlyCost, recommendedUncachedCost);
   const downgradeSavings = Math.max(0, baselineMonthlyCost - afterDowngradeCost);
 
   // 2 & 3. Prompt caching + Batch pricing computed ONLY on recommendedModel (never on replaced model)
-  const {
-    afterCacheCost: afterCachingCost,
-    cachingSavings,
-    afterBatchCost,
-    batchSavings,
-    cachingSkippedReason,
-  } = computePostCacheAndBatchCost(
+  const recBreakdown = computePostCacheAndBatchCost(
     recommendedModel,
     line.requestsPerMonth,
     line.avgInputTokens,
@@ -315,6 +336,11 @@ export function calculateLineOptimization(rawLine: WorkloadLineInput): LineCostR
     line.repeatedPrefixShare,
     line.batchEligibleShare
   );
+  const afterCachingCost = Math.min(afterDowngradeCost, recBreakdown.afterCacheCost);
+  const cachingSavings = Math.max(0, afterDowngradeCost - afterCachingCost);
+  const afterBatchCost = Math.min(afterCachingCost, recBreakdown.afterBatchCost);
+  const batchSavings = Math.max(0, afterCachingCost - afterBatchCost);
+  const cachingSkippedReason = recBreakdown.cachingSkippedReason;
 
   // 4. Routing: offload easy share to cheapest context-fitting model when recommendedModel isn't already small
   const routingSpec = ROUTING_SPLIT_BY_TASK[line.taskType];

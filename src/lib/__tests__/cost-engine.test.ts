@@ -196,4 +196,24 @@ describe("Deterministic Cost Engine", () => {
     // Verify computeUncachedCost helper handles zero safely
     expect(computeUncachedCost(result.currentModel, 0, 1000, 1000)).toBe(0);
   });
+
+  it("ensures recommended model is always the #1 cheapest option in Top 3 post-cache/post-batch", () => {
+    const line: WorkloadLineInput = {
+      id: "line-8",
+      label: "Support Bot With Heavy Caching",
+      currentModelId: "gpt-6.3-astra",
+      requestsPerMonth: 45_000,
+      avgInputTokens: 2600,
+      avgOutputTokens: 380,
+      taskType: "chat",
+      qualityRequirement: "good_enough",
+      repeatedPrefixShare: 0.65,
+      batchEligibleShare: 0,
+    };
+
+    const result = calculateLineOptimization(line);
+    expect(result.topOptions[0]?.isRecommended).toBe(true);
+    expect(result.topOptions[0]?.model.id).toBe(result.recommendedModel.id);
+    expect(result.leverSavings.caching).toBeGreaterThan(0);
+  });
 });
