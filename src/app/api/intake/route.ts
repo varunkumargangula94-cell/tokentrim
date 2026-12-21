@@ -15,9 +15,13 @@ import {
 
 export const runtime = "nodejs";
 
-// Worst-case cost reservation per intake call on Gemini 3.5 Flash-Lite (~2.5k in + 1.5k out)
+// Worst-case cost reservation per intake call on Gemini Flash-Lite (~2.5k in + 1.5k out)
 const MAX_CALL_RESERVE_USD = 0.01;
-const GEMINI_MODEL_FOR_INTAKE = "gemini-3.5-flash-lite";
+const GEMINI_INTAKE_MODELS = [
+  "gemini-3.5-flash-lite",
+  "gemini-flash-lite-latest",
+  "gemini-flash-latest",
+] as const;
 
 export async function POST(req: NextRequest) {
   const ip = extractClientIp(req.headers);
@@ -99,38 +103,44 @@ export async function POST(req: NextRequest) {
     );
   }
 
-  // 5. Call Gemini REST API with strict timeout + JSON mime type
+  // 5. Call Gemini REST API with strict timeout + model fallback on transient 429/503
   const apiKey = process.env.GEMINI_API_KEY;
-  const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL_FOR_INTAKE}:generateContent?key=${encodeURIComponent(
-    apiKey
-  )}`;
+  const requestBody = JSON.stringify({
+    systemInstruction: {
+      parts: [{ text: buildIntakeSystemPrompt() }],
+    },
+    contents: [
+      {
+        role: "user",
+        parts: [{ text: parsedInput.data.description }],
+      },
+    ],
+    generationConfig: {
+      temperature: 0.1,
+      maxOutputTokens: 1200,
+      responseMimeType: "application/json",
+    },
+  });
 
   try {
-    const res = await fetch(endpoint, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      signal: AbortSignal.timeout(12_000),
-      body: JSON.stringify({
-        systemInstruction: {
-          parts: [{ text: buildIntakeSystemPrompt() }],
-        },
-        contents: [
-          {
-            role: "user",
-            parts: [{ text: parsedInput.data.description }],
-          },
-        ],
-        generationConfig: {
-          temperature: 0.1,
-          maxOutputTokens: 1200,
-          responseMimeType: "application/json",
-        },
-      }),
-    });
+    let res: Response | null = null;
+    for (const modelName of GEMINI_INTAKE_MODELS) {
+      const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent?key=${encodeURIComponent(
+        apiKey
+      )}`;
+      res = await fetch(endpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        signal: AbortSignal.timeout(8_000),
+        body: requestBody,
+      });
+      if (res.ok) break;
+      if (res.status !== 503 && res.status !== 429 && res.status !== 404) break;
+    }
 
-    if (!res.ok) {
-      const errBody = await res.text().catch(() => "");
-      console.error("Gemini intake upstream error:", res.status, errBody.slice(0, 300));
+    if (!res || !res.ok) {
+      const errBody = res ? await res.text().catch(() => "") : "";
+      console.error("Gemini intake upstream error:", res?.status, errBody.slice(0, 300));
       return NextResponse.json(
         {
           fallbackToManual: true,
