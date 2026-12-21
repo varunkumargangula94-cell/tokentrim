@@ -34,3 +34,17 @@
 **Learned:** Documenting the exact failure path of the `next/og` Yoga WASM crash and the `csv-import.ts` grouping edge case made clear how much more valuable end-to-end production probes and negative unit tests are than happy-path demos.
 **Stuck on:** Waiting on user-provided demo video link and final decision/notes for `CUSTOMER_CONVERSATIONS.md`.
 **Tomorrow:** Capture 3+ live production screenshots, finalize `README.md` with demo video link and 5 trade-offs, complete `CUSTOMER_CONVERSATIONS.md` status, and run a full pre-submission checklist audit.
+
+## Day 6 — 2026-12-20
+**Hours worked:** 0
+**Shipped today:** Took a rest day away from code while waiting on external customer outreach replies and planning final polish for deadline day.
+**Learned:** Separating heavy engineering into Days 1–4 left healthy margin before the final deadline.
+**Stuck on:** N/A
+**Tomorrow:** Capture live production screenshots, audit styling/cost-engine edge cases, finalize `README.md`, and run final deployment checks.
+
+## Day 7 (Submission Day) — 2026-12-21
+**Hours worked:** 2.5
+**Shipped today:** Caught and fixed a missing `postcss.config.mjs` for Tailwind v4 production CSS compilation, captured 4 live desktop screenshots in `docs/screenshots/`, fixed a subtle ranking mismatch in `src/lib/cost-engine.ts` where non-caching models outranked caching-capable models before caching ran (added regression test #17 in `cost-engine.test.ts`), aligned token-input grid labels and `Verify rate` links, and authored `README.md` with 5 documented architectural trade-offs.
+**Learned:** Visually inspecting real screenshots of the rendered app caught three bugs unit tests alone missed: missing PostCSS configuration in production CSS, an awkward table-cell wrap, and a mismatch between uncached downgrade sorting vs. post-cache Top-3 ranking.
+**Stuck on:** Finalizing `CUSTOMER_CONVERSATIONS.md` (requires real user chat transcripts) and adding the user's recorded demo video link to `README.md`.
+**Tomorrow:** Final submission before 11:59 PM IST deadline.
