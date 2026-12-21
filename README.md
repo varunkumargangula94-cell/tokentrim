@@ -3,7 +3,7 @@
 TokenTrim is a free, zero-login LLM cost audit tool built for founding engineers, AI leads, and startup CTOs who pick a frontier model at launch and end up overpaying by 50–85% every month. Describe your production workloads in plain English, upload an OpenAI/Anthropic usage CSV, or configure lines manually to get an instant, non-overlapping savings breakdown across model right-sizing, prompt caching, 24-hour batch/off-peak pricing, easy-turn routing, and Meterline committed capacity—complete with a PII-stripped shareable report URL and dynamic Open Graph card.
 
 **Live Deployed App:** [https://tokentrim-chi.vercel.app](https://tokentrim-chi.vercel.app/)
-**Demo Video:** *(Pending final screen recording link — add Loom/Drive URL here before submitting Google Form)*
+**Demo Video (37s Live Production Walkthrough):** [Watch `tokentrim-demo.mp4`](docs/demo/tokentrim-demo.mp4) ([GitHub Video View](https://github.com/varunkumargangula94-cell/tokentrim/blob/main/docs/demo/tokentrim-demo.mp4)) — shows plain-English AI intake, `"AI-inferred"` human review, deterministic sequential savings waterfall, Top-3 comparison, Resend email save, and PII-stripped public `/r/[id]` share card.
 
 ---
 
