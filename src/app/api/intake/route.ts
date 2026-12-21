@@ -144,6 +144,7 @@ export async function POST(req: NextRequest) {
       return NextResponse.json(
         {
           fallbackToManual: true,
+          upstreamStatus: res?.status ?? 0,
           error:
             "AI parser returned an upstream error. Falling back to the manual workload builder.",
         },
